@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Copieur CDN Tailwind</title>
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+<style>
+  body { font-family: sans-serif; padding: 2rem; background: #f9fafb; }
+  button { background: #4f46e5; color: white; padding: 0.5rem 1rem; border: none; border-radius: 0.3rem; cursor: pointer; }
+  button:hover { background: #4338ca; }
+  pre { background: #1f2937; color: #f9fafb; padding: 1rem; border-radius: 0.5rem; overflow-x: auto; margin-top: 1rem; }
+</style>
+</head>
+<body>
+
+<h1>Copieur CDN Tailwind</h1>
+<button id="startBtn">Start</button>
+<button id="copyBtn" style="display:none;">Copier le CDN</button>
+<pre id="cdnCode" style="display:none;"></pre>
+
+<script>
+const startBtn = document.getElementById('startBtn');
+const copyBtn = document.getElementById('copyBtn');
+const cdnCode = document.getElementById('cdnCode');
+
+startBtn.addEventListener('click', async () => {
+  cdnCode.textContent = 'Chargement...';
+  cdnCode.style.display = 'block';
+  try {
+    const response = await axios.get('https://cdn.tailwindcss.com/3.4.17');
+    cdnCode.textContent = response.data;
+    copyBtn.style.display = 'inline-block';
+  } catch (err) {
+    cdnCode.textContent = 'Erreur lors du chargement du CDN.';
+  }
+});
+
+copyBtn.addEventListener('click', () => {
+  navigator.clipboard.writeText(cdnCode.textContent)
+    .then(() => alert('CDN copié ! 🎉'))
+    .catch(() => alert('Erreur lors de la copie.'));
+});
+</script>
+
+</body>
+</html>
